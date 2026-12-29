@@ -1,0 +1,357 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    background: #160d18;
+}
+
+/* BACKGROUND VIDEOS */
+
+.video-grid {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    z-index: 1;
+}
+
+.video-grid video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* DARK OVERLAY */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    z-index: 2;
+}
+
+/* CENTRE CONTENT */
+
+.centre-content {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    text-align: center;
+}
+
+/* MESSAGE */
+
+.message {
+    font-family: 'Pacifico', cursive;
+    color: white;
+    font-size: clamp(23px, 4vw, 42px);
+    line-height: 1.5;
+    max-width: 750px;
+    text-shadow: 0 3px 15px rgba(0,0,0,0.6);
+
+    opacity: 0;
+    animation: messageAppear 2s ease forwards;
+}
+
+@keyframes messageAppear {
+    0% {
+        opacity: 0;
+        transform: translateY(25px) scale(0.9);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.message.hide {
+    animation: messageDisappear 1.5s ease forwards;
+}
+
+@keyframes messageDisappear {
+    to {
+        opacity: 0;
+        transform: translateY(-20px) scale(0.9);
+    }
+}
+
+/* FLOWER BOUQUET */
+
+.flower-container {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    opacity: 0;
+    transform: scale(0.1);
+    pointer-events: none;
+}
+
+.flower-container.show {
+    animation: flowerPop 2s cubic-bezier(.17,.67,.35,1.35) forwards;
+}
+
+@keyframes flowerPop {
+    0% {
+        opacity: 0;
+        transform: scale(0.1) rotate(-15deg);
+    }
+
+    70% {
+        opacity: 1;
+        transform: scale(1.15) rotate(5deg);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+.bouquet {
+    font-size: clamp(90px, 17vw, 155px);
+    filter: drop-shadow(0 5px 20px rgba(255, 160, 190, 0.5));
+    animation: gentleFloat 3s ease-in-out infinite;
+}
+
+@keyframes gentleFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-3deg);
+    }
+
+    50% {
+        transform: translateY(-12px) rotate(3deg);
+    }
+}
+
+/* FIREWORKS */
+
+.fireworks {
+    position: absolute;
+    inset: -100px;
+    pointer-events: none;
+    overflow: visible;
+}
+
+.firework {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--firework-color);
+    box-shadow:
+        0 -28px 0 -2px var(--firework-color),
+        0 28px 0 -2px var(--firework-color),
+        28px 0 0 -2px var(--firework-color),
+        -28px 0 0 -2px var(--firework-color),
+        20px 20px 0 -2px var(--firework-color),
+        -20px -20px 0 -2px var(--firework-color),
+        20px -20px 0 -2px var(--firework-color),
+        -20px 20px 0 -2px var(--firework-color);
+
+    opacity: 0;
+    animation: explode 1.8s ease-out infinite;
+}
+
+.firework:nth-child(1) {
+    top: 15%;
+    left: 15%;
+    --firework-color: #ffb6c1;
+    animation-delay: 0s;
+}
+
+.firework:nth-child(2) {
+    top: 20%;
+    right: 15%;
+    --firework-color: #ffd700;
+    animation-delay: 0.7s;
+}
+
+.firework:nth-child(3) {
+    bottom: 15%;
+    left: 20%;
+    --firework-color: #ff69b4;
+    animation-delay: 1.2s;
+}
+
+.firework:nth-child(4) {
+    bottom: 20%;
+    right: 18%;
+    --firework-color: #ffffff;
+    animation-delay: 0.4s;
+}
+
+.firework:nth-child(5) {
+    top: 45%;
+    left: 5%;
+    --firework-color: #dda0dd;
+    animation-delay: 1.5s;
+}
+
+.firework:nth-child(6) {
+    top: 45%;
+    right: 5%;
+    --firework-color: #ffcc99;
+    animation-delay: 0.9s;
+}
+
+@keyframes explode {
+    0% {
+        opacity: 0;
+        transform: scale(0.1);
+    }
+
+    30% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    70% {
+        opacity: 0.8;
+        transform: scale(1.3);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(0.2);
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .video-grid video {
+        object-fit: cover;
+    }
+
+    .message {
+        font-size: 27px;
+        padding: 0 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND VIDEOS -->
+<div class="video-grid">
+
+    <video autoplay muted loop playsinline preload="auto">
+        <source src="images/ro1.mp4" type="video/mp4">
+    </video>
+
+    <video autoplay muted loop playsinline preload="auto">
+        <source src="images/ro2.mp4" type="video/mp4">
+    </video>
+
+    <video autoplay muted loop playsinline preload="auto">
+        <source src="images/ro3.mp4" type="video/mp4">
+    </video>
+
+    <video autoplay muted loop playsinline preload="auto">
+        <source src="images/ro4.mp4" type="video/mp4">
+    </video>
+
+</div>
+
+<div class="overlay"></div>
+
+<!-- CENTRE ANIMATION -->
+<div class="centre-content">
+
+    <div class="message" id="message">
+        Since I'm not with you in person to give flowers,
+        here's an electronic one. 
+    </div>
+
+    <div class="flower-container" id="flowerContainer">
+
+        <div class="fireworks">
+            <span class="firework"></span>
+            <span class="firework"></span>
+            <span class="firework"></span>
+            <span class="firework"></span>
+            <span class="firework"></span>
+            <span class="firework"></span>
+        </div>
+
+        <div class="bouquet">💐</div>
+
+    </div>
+
+</div>
+
+<script>
+
+// Make sure all four videos attempt to play
+const videos = document.querySelectorAll("video");
+
+videos.forEach(video => {
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+
+    const playVideo = () => {
+        video.play().catch(() => {
+            // Some browsers may require a user interaction.
+        });
+    };
+
+    if (video.readyState >= 2) {
+        playVideo();
+    } else {
+        video.addEventListener("canplay", playVideo, { once: true });
+    }
+});
+
+// MESSAGE AND FLOWER TIMING
+
+const message = document.getElementById("message");
+const flowerContainer = document.getElementById("flowerContainer");
+
+// Let the message appear and stay on screen
+setTimeout(() => {
+
+    // Make the message disappear
+    message.classList.add("hide");
+
+}, 5500);
+
+// Show the flowers after the message disappears
+setTimeout(() => {
+
+    flowerContainer.classList.add("show");
+
+}, 7000);
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>A Little Message</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow-x: hidden;
+    font-family: 'DM Sans', sans-serif;
+}
+
+/* BACKGROUND PHOTOS */
+
+.background {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    z-index: -2;
+}
+
+.background img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* DARK OVERLAY */
+
+.background-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.25);
+    z-index: -1;
+}
+
+/* MAIN CONTENT */
+
+.page {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 16px;
+}
+
+/* YELLOW MESSAGE BOX */
+
+.container {
+    width: 100%;
+    max-width: 430px;
+    background: #fff1bd;
+    padding: 32px 25px;
+    text-align: center;
+    border-radius: 5px;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.25);
+
+    animation: boxAppear 1.3s ease forwards;
+}
+
+@keyframes boxAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* HEART */
+
+.heart {
+    font-size: 27px;
+    color: #c69a42;
+    margin-bottom: 12px;
+    animation: heartbeat 2s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+/* HEADING */
+
+.heading {
+    font-family: 'Great Vibes', cursive;
+    font-size: 43px;
+    font-weight: normal;
+    color: #98752e;
+    line-height: 1.25;
+    margin-bottom: 22px;
+}
+
+/* MESSAGE */
+
+.message {
+    font-size: 13px;
+    line-height: 1.9;
+    color: #66583b;
+    margin-bottom: 25px;
+}
+
+.message-line {
+    display: block;
+    opacity: 0;
+    margin-bottom: 12px;
+    animation: revealText 1s ease forwards;
+}
+
+.message-line:nth-child(1) { animation-delay: 0.5s; }
+.message-line:nth-child(2) { animation-delay: 1.3s; }
+.message-line:nth-child(3) { animation-delay: 2.1s; }
+.message-line:nth-child(4) { animation-delay: 2.9s; }
+.message-line:nth-child(5) { animation-delay: 3.7s; }
+.message-line:nth-child(6) { animation-delay: 4.5s; }
+
+@keyframes revealText {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* SURPRISE BUTTON */
+
+.details-button {
+    display: inline-block;
+    text-decoration: none;
+    background: #d9b45c;
+    color: white;
+    padding: 13px 40px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    box-shadow: 0 6px 16px rgba(160,120,40,0.18);
+    transition: 0.3s ease;
+
+    opacity: 0;
+    animation: revealText 1s ease 5.5s forwards;
+}
+
+.details-button:hover {
+    background: #bd963e;
+    transform: translateY(-3px);
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+
+    .page {
+        padding: 18px 12px;
+    }
+
+    .container {
+        max-width: 360px;
+        padding: 27px 19px;
+    }
+
+    .heading {
+        font-size: 38px;
+    }
+
+    .message {
+        font-size: 12px;
+        line-height: 1.85;
+    }
+
+    .background img {
+        object-position: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- TWO BACKGROUND PHOTOS -->
+
+<div class="background">
+
+    <!-- LEFT PHOTO -->
+    <img src="images/rorisang1.png" alt="Birthday background photo">
+
+    <!-- RIGHT PHOTO -->
+    <img src="images/rorisang2.png" alt="Birthday background photo">
+
+</div>
+
+<div class="background-overlay"></div>
+
+<!-- CENTRE YELLOW BOX -->
+
+<main class="page">
+
+    <div class="container">
+
+        <div class="heart">♡</div>
+
+        <h1 class="heading">
+            Happy Birthday Rorisang
+        </h1>
+
+        <div class="message">
+
+            <span class="message-line">
+                I want to take this moment to say Happy Birthday.
+            </span>
+
+            <span class="message-line">
+                I hope I'm not possibly late. I'm always a late guy.
+            </span>
+
+            <span class="message-line">
+                I genuinely hope today was a great day for you.
+            </span>
+
+            <span class="message-line">
+                I want this website I made for you to make you feel special.
+            </span>
+
+            <span class="message-line">
+                Because I think you are. Hope this makes you smile.
+            </span>
+
+            <span class="message-line">
+                I got you something small in the button below.
+            </span>
+
+        </div>
+
+        <a href="Date.html" class="details-button">
+            SURPRISE ♡
+        </a>
+
+    </div>
+
+</main>
+
+</body>
+</html>
